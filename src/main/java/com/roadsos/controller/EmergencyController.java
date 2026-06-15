@@ -15,52 +15,40 @@ public class EmergencyController {
     @Autowired
     private EmergencyService service;
 
-    // CREATE SOS
-
+    // SEND SOS
     @PostMapping("/sos")
     public EmergencyRequest sendSOS(
-            @RequestBody EmergencyRequest request) {
-
+            @RequestBody EmergencyRequest request
+    ) {
         return service.createSOS(request);
-
     }
 
     // GET ALL SOS
-
     @GetMapping("/all")
-    public List<EmergencyRequest> getAllSOS() {
-
+    public List<EmergencyRequest> getAll() {
         return service.getAllSOS();
-
     }
 
     // GET ACTIVE SOS
-
     @GetMapping("/active")
-    public List<EmergencyRequest> getActiveSOS() {
-
+    public List<EmergencyRequest> getActive() {
         return service.getActiveSOS();
-
     }
 
     // GET USER SOS HISTORY
-
     @GetMapping("/user/{userId}")
     public List<EmergencyRequest> getUserSOS(
-            @PathVariable Long userId) {
-
+            @PathVariable Long userId
+    ) {
         return service.getUserSOS(userId);
-
     }
 
-    // UPDATE STATUS
-
+    // UPDATE SOS STATUS
     @PutMapping("/status/{id}")
     public EmergencyRequest updateStatus(
             @PathVariable Long id,
-            @RequestParam String status) {
-
+            @RequestParam String status
+    ) {
         return service.updateStatus(id, status);
-
     }
 }
